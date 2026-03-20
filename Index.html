@@ -1,0 +1,1362 @@
+index
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Bots that's recommended | BotVerse</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        /* Custom Cursor - Desktop Only */
+        @media (pointer: fine) {
+            body {
+                cursor: none;
+            }
+            
+            .cursor-dot,
+            .cursor-outline {
+                position: fixed;
+                top: 0;
+                left: 0;
+                transform: translate(-50%, -50%);
+                border-radius: 50%;
+                z-index: 9999;
+                pointer-events: none;
+            }
+            
+            .cursor-dot {
+                width: 5px;
+                height: 5px;
+                background-color: #ffffff;
+            }
+            
+            .cursor-outline {
+                width: 30px;
+                height: 30px;
+                border: 1px solid rgba(255, 255, 255, 0.5);
+                transition: width 0.2s, height 0.2s, background-color 0.2s;
+            }
+            
+            .cursor-outline.hover {
+                width: 50px;
+                height: 50px;
+                background-color: rgba(255, 255, 255, 0.1);
+                border-color: transparent;
+            }
+        }
+        
+        @media (pointer: coarse) {
+            .cursor-dot, .cursor-outline {
+                display: none !important;
+            }
+            body {
+                cursor: auto !important;
+            }
+        }
+        
+        /* Grain Texture */
+        .grain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        
+        /* Navigation */
+        .nav-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        @media (min-width: 768px) {
+            .nav-container {
+                padding: 1.5rem 3rem;
+                background: transparent;
+                backdrop-filter: none;
+                border-bottom: none;
+                mix-blend-mode: difference;
+            }
+        }
+        
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        
+        .nav-links {
+            display: none;
+        }
+        
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+                gap: 2.5rem;
+            }
+        }
+        
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            position: relative;
+            transition: opacity 0.3s;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #ffffff;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+            z-index: 101;
+        }
+        
+        @media (min-width: 768px) {
+            .mobile-menu-btn {
+                display: none;
+            }
+        }
+        
+        .mobile-menu-btn span {
+            width: 25px;
+            height: 2px;
+            background: #ffffff;
+            transition: all 0.3s;
+        }
+        
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: #0a0a0a;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            z-index: 99;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        .mobile-menu a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 6rem 1.5rem 4rem;
+        }
+        
+        @media (min-width: 768px) {
+            .hero {
+                padding: 0 2rem;
+            }
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, #1a1a2e 0%, #0a0a0a 70%);
+            z-index: -2;
+        }
+        
+        .hero-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: float 20s infinite ease-in-out;
+        }
+        
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            background: #ff006e;
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+        
+        @media (min-width: 768px) {
+            .shape-1 {
+                width: 400px;
+                height: 400px;
+                left: 10%;
+            }
+        }
+        
+        .shape-2 {
+            width: 250px;
+            height: 250px;
+            background: #8338ec;
+            top: 60%;
+            right: 5%;
+            animation-delay: -5s;
+        }
+        
+        @media (min-width: 768px) {
+            .shape-2 {
+                width: 300px;
+                height: 300px;
+                right: 15%;
+            }
+        }
+        
+        .shape-3 {
+            width: 280px;
+            height: 280px;
+            background: #3a86ff;
+            bottom: 10%;
+            left: 20%;
+            animation-delay: -10s;
+        }
+        
+        @media (min-width: 768px) {
+            .shape-3 {
+                width: 350px;
+                height: 350px;
+                left: 30%;
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+        
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            max-width: 900px;
+            width: 100%;
+        }
+        
+        .hero-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: #888;
+            margin-bottom: 1rem;
+        }
+        
+        @media (min-width: 768px) {
+            .hero-label {
+                font-size: 0.875rem;
+                margin-bottom: 1.5rem;
+            }
+        }
+        
+        .hero-title {
+            font-size: clamp(2rem, 8vw, 5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.04em;
+            margin-bottom: 1rem;
+        }
+        
+        @media (min-width: 768px) {
+            .hero-title {
+                margin-bottom: 1.5rem;
+            }
+        }
+        
+        .hero-title span {
+            display: block;
+            background: linear-gradient(135deg, #ffffff 0%, #888888 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-subtitle {
+            font-size: 1rem;
+            color: #888;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            line-height: 1.6;
+        }
+        
+        @media (min-width: 768px) {
+            .hero-subtitle {
+                font-size: 1.25rem;
+                margin-bottom: 3rem;
+            }
+        }
+        
+        .scroll-indicator {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: #666;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            animation: bounce 2s infinite;
+            margin-top: 2rem;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        /* Bot Categories Section */
+        .bot-categories {
+            padding: 4rem 1rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        @media (min-width: 768px) {
+            .bot-categories {
+                padding: 6rem 3rem;
+            }
+        }
+        
+        .category-section {
+            margin-bottom: 4rem;
+        }
+        
+        @media (min-width: 768px) {
+            .category-section {
+                margin-bottom: 6rem;
+            }
+        }
+        
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .category-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .utility .category-icon { background: linear-gradient(135deg, #3a86ff, #8338ec); }
+        .moderation .category-icon { background: linear-gradient(135deg, #ff006e, #fb5607); }
+        .fun .category-icon { background: linear-gradient(135deg, #ffbe0b, #fb5607); }
+        .music .category-icon { background: linear-gradient(135deg, #8338ec, #3a86ff); }
+        .ticket .category-icon { background: linear-gradient(135deg, #06ffa5, #3a86ff); }
+        
+        .category-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        @media (min-width: 768px) {
+            .category-title {
+                font-size: 2rem;
+            }
+        }
+        
+        .category-desc {
+            color: #666;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+        
+        .bots-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        
+        @media (min-width: 640px) {
+            .bots-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .bots-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        .bot-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+        
+        @media (min-width: 768px) {
+            .bot-card {
+                padding: 2rem;
+            }
+        }
+        
+        .bot-card:active {
+            transform: scale(0.98);
+        }
+        
+        @media (hover: hover) {
+            .bot-card:hover {
+                border-color: rgba(255,255,255,0.3);
+                transform: translateY(-5px);
+                background: rgba(255,255,255,0.04);
+            }
+        }
+        
+        .bot-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .bot-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #333, #222);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        
+        .utility .bot-avatar { background: linear-gradient(135deg, #3a86ff20, #8338ec20); color: #3a86ff; }
+        .moderation .bot-avatar { background: linear-gradient(135deg, #ff006e20, #fb560720); color: #ff006e; }
+        .fun .bot-avatar { background: linear-gradient(135deg, #ffbe0b20, #fb560720); color: #ffbe0b; }
+        .music .bot-avatar { background: linear-gradient(135deg, #8338ec20, #3a86ff20); color: #8338ec; }
+        .ticket .bot-avatar { background: linear-gradient(135deg, #06ffa520, #3a86ff20); color: #06ffa5; }
+        
+        .bot-info h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .bot-info .tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 100px;
+            font-size: 0.75rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .bot-desc {
+            color: #888;
+            font-size: 0.875rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .bot-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .bot-stats {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.75rem;
+            color: #666;
+        }
+        
+        .bot-stats span {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        .invite-btn {
+            padding: 0.625rem 1.25rem;
+            background: #ffffff;
+            color: #0a0a0a;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-radius: 100px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+        
+        .invite-btn:active {
+            transform: scale(0.95);
+        }
+        
+        @media (hover: hover) {
+            .invite-btn:hover {
+                transform: scale(1.05);
+                box-shadow: 0 5px 20px rgba(255,255,255,0.2);
+            }
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 4rem 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @media (min-width: 768px) {
+            .cta-section {
+                padding: 6rem 3rem;
+            }
+        }
+        
+        .cta-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(131,56,236,0.15) 0%, transparent 70%);
+            z-index: -1;
+        }
+        
+        @media (min-width: 768px) {
+            .cta-bg {
+                width: 800px;
+                height: 800px;
+            }
+        }
+        
+        .cta-title {
+            font-size: clamp(1.75rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        .cta-subtitle {
+            color: #888;
+            font-size: 1rem;
+            max-width: 500px;
+            margin: 0 auto 2rem;
+            line-height: 1.6;
+        }
+        
+        @media (min-width: 768px) {
+            .cta-subtitle {
+                font-size: 1.125rem;
+                margin-bottom: 2.5rem;
+            }
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn-primary, .btn-secondary {
+            padding: 1rem 2rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            border-radius: 100px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            touch-action: manipulation;
+        }
+        
+        .btn-primary:active, .btn-secondary:active {
+            transform: scale(0.95);
+        }
+        
+        .btn-primary {
+            background: #ffffff;
+            color: #0a0a0a;
+            border: none;
+        }
+        
+        @media (hover: hover) {
+            .btn-primary:hover {
+                transform: scale(1.05);
+                box-shadow: 0 10px 40px rgba(255,255,255,0.3);
+            }
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: #ffffff;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        @media (hover: hover) {
+            .btn-secondary:hover {
+                background: rgba(255,255,255,0.1);
+                border-color: rgba(255,255,255,0.5);
+            }
+        }
+        
+        /* Footer */
+        footer {
+            padding: 3rem 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+        
+        @media (min-width: 768px) {
+            footer {
+                padding: 4rem 3rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                text-align: left;
+            }
+        }
+        
+        .footer-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        
+        @media (min-width: 768px) {
+            .footer-logo {
+                margin-bottom: 0;
+            }
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        @media (min-width: 768px) {
+            .footer-links {
+                margin-bottom: 0;
+            }
+        }
+        
+        .footer-links a {
+            color: #666;
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #ffffff;
+        }
+        
+        .footer-copy {
+            color: #444;
+            font-size: 0.875rem;
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+</head>
+<body>
+    <!-- Grain Overlay -->
+    <div class="grain"></div>
+    
+    <!-- Custom Cursor - Desktop Only -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+    
+    <!-- Navigation -->
+    <nav class="nav-container">
+        <div class="logo">BotVerse</div>
+        <div class="nav-links">
+            <a href="#utility">Utility</a>
+            <a href="#moderation">Moderation</a>
+            <a href="#fun">Fun</a>
+            <a href="#music">Music</a>
+            <a href="#ticket">Tickets</a>
+        </div>
+        <button class="mobile-menu-btn" onclick="toggleMenu()" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+    
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#utility" onclick="toggleMenu()">Utility Bots</a>
+        <a href="#moderation" onclick="toggleMenu()">Moderation Bots</a>
+        <a href="#fun" onclick="toggleMenu()">Fun Bots</a>
+        <a href="#music" onclick="toggleMenu()">Music Bots</a>
+        <a href="#ticket" onclick="toggleMenu()">Ticket Bots</a>
+    </div>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="hero-label">Curated Bot Directory</div>
+            <h1 class="hero-title">
+                <span>Bots that's</span>
+                <span>recommended</span>
+            </h1>
+            <p class="hero-subtitle">
+                Discover the best Discord bots handpicked for every need. From utility to entertainment, find your perfect bot companion.
+            </p>
+            <div class="scroll-indicator">
+                <span>Scroll to explore</span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 5v14M19 12l-7 7-7-7"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Bot Categories -->
+    <div class="bot-categories">
+        
+        <!-- Utility Bots -->
+        <section class="category-section utility" id="utility">
+            <div class="category-header">
+                <div class="category-icon">🔧</div>
+                <div>
+                    <h2 class="category-title">Utility Bots</h2>
+                    <p class="category-desc">Essential tools for server management and productivity</p>
+                </div>
+            </div>
+            <div class="bots-grid">
+                <div class="bot-card">
+                    <div class="bot-header">
+                        <div class="bot-avatar">CA</div>
+                        <div class="bot-info">
+                            <h3>Carl-bot</h3>
+                            <span class="tag">Reaction Roles</span>
+                        </div>
+                    </div>
+                    <p class="bot-desc">Advanced reaction roles, logging, automod, and powerful custom commands. The all-in-one server management solution.</p>
+                    <div class="bot-footer">
+                        <div class="bot-stats">
+                            <span>⭐ 4.8</span>
+                            <span>🤖 8M+ servers</span>
+                        </div>
+                        <button class="invite-btn">Invite</button>
+                    </div>
+                </div>
+                
+                <div class="bot-card">
+                    <div class="bot-header">
+                        <div class="bot-avatar">ME</div>
+                        <div class="bot-info">
+                            <h3>MEE6</h3>
+                            <span class="tag">Leveling</span>
+                        </div>
+                    </div>
+                    <p class="bot-desc">The most popular leveling and moderation bot. Features XP system, auto-moderation, and social commands.</p>
+                    <div class="bot-footer">
+                        <div class="bot-stats">
+                            <span>⭐ 4.6</span>
+                            <span>🤖 20M+ servers</span>
+                        </div>
+                        <button class="invite-btn">Invite</button>
+                    </div>
+                </div>
+                
+                <div class="bot-card">
+                    <div class="bot-header">
+                        <div class="bot-avatar">DY</div>
+                        <div class="bot-info">
+                            <h3>Dyno</h3>
+                            <span class="tag">Moderation</span>
+                        </div>
+                    </div>
+                    <p class="bot-desc">Feature-rich moderation bot with automod, custom commands, and extensive logging capabilities.</p>
+                    <div class="bot-footer">
+                        <div class="bot-stats">
+                            <span>⭐ 4.7</span>
+                            <span>🤖 9M+ servers</span>
+                        </div>
+                        <button class="invite-btn">Invite</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Moderation Bots -->
+        <section class="category-section moderation" id="moderation">
+            <div class="category-header">
+                <div class="category-icon">🛡️</div>
+                <div>
+                    <h2 class="category-title">Moderation Bots</h2>
+                    <p class="category-desc">Keep your server safe and organized</p>
+                </div>
+            </div>
+            <div class="bots-grid">
+                <div class="bot-card">
+                    <div class="bot-header">
+                        <div class="bot-avatar">AR</div>
+                        <div class="bot-info">
+                            <h3>Arcane</h3>
+                            <span class="tag">Anti-Raid</span>
+                        </div>
+                    </div>
+                    <p class="bot-desc">Powerful anti-raid protection, advanced automod, and comprehensive user verification systems.</p>
+                    <div class="bot-footer">
+                        <div class="bot-stats">
+                            <span>⭐ 4.9</span>
+                            <span>🤖 3M+ servers</span>
+                        </div>
+                        <button class="invite-btn">Invite</button>
+                    </div>
+                </div>
+                
+                <div class="bot-card">
+                    <div class="bot-header">
+                        <div class="bot-avatar">BB</div>
+                        <div class="bot-info">
+                            <h3>Beemo</h3>
+                            <span class="tag">Anti-Spam</span>
+                        </div>
+                    </div>
+                    <p class="bot-desc">Intelligent spam detection and removal with machine learning-powered content filtering.</p>
+                    <div class="bot-footer">
+                        <div class="bot-stats">
+                            <span>⭐ 4.7</span>
+                            <span>🤖 2M+ servers</span>
+                        </div>
+                        <button class="invite-btn">Invite</button>
+                    </div>
+                </div>
+                
+                <div class="bot-card">
+                    <div class="bot-header">
+                        <div class="bot-avatar">SA</div>
+                        <div class="bot-info">
+                            <h3>Sapphire</h3>
+                            <span class="tag">Logging</span>
+                        </div>
+                    </div>
+                    <p class="bot-desc">Detailed audit logs, message archiving, and comprehensive server activity tracking.</p>
+                    <div class="bot-footer">
+                        <div class="bot-stats">
+                            <span>⭐ 4.5</span>
+                            <span>🤖 1M+ servers</span>
+                        </div>
+                        <button class="invite-btn">Invite</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Fun Bots -->
+        <section class="category-section fun" id="fun">
+            <div class="category-header">
+                <div class="category-icon">🎮</div>
+                <div>
+                    <h2 class="category-title">Fun Bots</h2>
+                    <p class="category-desc">Entertainment and games for your community</p>
+                </div>
+            </div>
+            <div class="bots-grid">
+                <div class="bot-card">
+                    <div class="bot-header">
+                        <div class="bot-avatar">DA</div>
+                        <div class="bot-info">
+                            <h3>Dank Memer</h3>
+                            <span class="tag">Economy</span>
+                        </div>
+                    </div>
+                    <p class="bot-desc">Memes, currency, games, and memey experiences. The ultimate economy and entertainment bot.</p>
+                    <div class="bot-footer">
+                        <div class="bot-stats">
+                            <span>⭐ 4.8</span>
+                            <span>🤖 10M+ servers</span>
+                        </div>
+                        <button class="invite-btn">Invite</button>
+                    </div>
+                </div>
+                
+                <div class="bot-card">
+                    <div class="bot-header">
+                        <div class="bot-avatar">PO</div>
+                        <div class="bot-info">
+                            <h3>Pokétwo</h3>
+                            <span class="tag">Pokémon</span>
+                        </div>
+                    </div>
+                    <p class="bot-desc">Catch Pokémon, trade, battle, and build your team in this immersive Discord Pokémon experience.</p>
+                    <div class="bot-footer">
+                        <div class="bot-stats">
+                            <span>⭐ 4.9</span>
+                            <span>🤖 5M+ servers</span>
+                        </div>
+                        <button class="invite-btn">Invite</button>
+                    </div>
+                </div>
+                
+                <div class="bot-card">
+                    <div class="bot-header">
+                        <div class="bot-avatar">OT</div>
+                        <div class="bot-info">
+                            <h3>OwO Bot</h3>
+                            <span class="tag">Animals</span>
+                        </div>
+                    </div>
+                    <p class="bot-desc">Hunt for animals, battle friends, and build your zoo in this cute and addictive game.</p>
+                    <div class="bot-footer">
+                        <div class="bot-stats">
+                            <span>⭐ 4.6</span>
+                            <span>🤖 4M+ servers</span>
+                        </div>
+                        <button class="invite-btn">Invite</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Music Bots -->
+        <section class="category-section music" id="music">
+            <div class="category-header">
+                <div class="category-icon">🎵</div>
+                <div>
+                    <h2 class="category-title">Music Bots</h2>
+                    <p class="category-desc">High-quality audio for your voice channels</p>
+                </div>
+            </div>
+            <div class="bots-grid">
+                <div class="bot-card">
+                    <div class="bot-header">
+                        <div class="bot-avatar">HY</div>
+                        <div class="bot-info">
+                            <h3>Hydra</h3>
+                            <span class="tag">Feature-rich</span>
+                        </div>
+                    </div>
+                    <p class="bot-desc">Crystal-clear audio, Spotify integration, and an intuitive web dashboard for easy management.</p>
+                    <div class="bot-footer">
+                        <div class="bot-stats">
+                            <span>⭐ 4.7</span>
+                            <span>🤖 6M+ servers</span>
+                        </div>
+                        <button class="invite-btn">Invite</button>
+                    </div>
+                </div>
+                
+                <div class="bot-card">
+                    <div class="bot-header">
+                        <div class="bot-avatar">GA</div>
+                        <div class="bot-info">
+                            <h3>Groovy</h3>
+                            <span class="tag">Legacy</span>
+                        </div>
+                    </div>
+                    <p class="bot-desc">The iconic music bot experience, reborn. High-quality streaming from multiple sources.</p>
+                    <div class="bot-footer">
+                        <div class="bot-stats">
+                            <span>⭐ 4.8</span>
+                            <span>🤖 2M+ servers</span>
+                        </div>
+                        <button class="invite-btn">Invite</button>
+                    </div>
+                </div>
+                
+                <div class="bot-card">
+                    <div class="bot-header">
+                        <div class="bot-avatar">FR</div>
+                        <div class="bot-info">
+                            <h3>FredBoat</h3>
+                            <span class="tag">Open Source</span>
+                        </div>
+                    </div>
+                    <p class="bot-desc">Free, open-source music bot supporting YouTube, SoundCloud, Bandcamp, and more.</p>
+                    <div class="bot-footer">
+                        <div class="bot-stats">
+                            <span>⭐ 4.5</span>
+                            <span>🤖 3M+ servers</span>
+                        </div>
+                        <button class="invite-btn">Invite</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Ticket Bots -->
+        <section class="category-section ticket" id="ticket">
+            <div class="category-header">
+                <div class="category-icon">🎫</div>
+                <div>
+                    <h2 class="category-title">Ticket Bots</h2>
+                    <p class="category-desc">Professional support ticket systems</p>
+                </div>
+            </div>
+            <div class="bots-grid">
+                <div class="bot-card">
+                    <div class="bot-header">
+                        <div class="bot-avatar">TI</div>
+                        <div class="bot-info">
+                            <h3>Ticket Tool</h3>
+                            <span class="tag">Popular</span>
+                        </div>
+                    </div>
+                    <p class="bot-desc">The most advanced ticket system with transcripts, custom forms, and powerful automation.</p>
+                    <div class="bot-footer">
+                        <div class="bot-stats">
+                            <span>⭐ 4.9</span>
+                            <span>🤖 7M+ servers</span>
+                        </div>
+                        <button class="invite-btn">Invite</button>
+                    </div>
+                </div>
+                
+                <div class="bot-card">
+                    <div class="bot-header">
+                        <div class="bot-avatar">DR</div>
+                        <div class="bot-info">
+                            <h3>DrTickets</h3>
+                            <span class="tag">Modern</span>
+                        </div>
+                    </div>
+                    <p class="bot-desc">Sleek, modern ticket interface with category management and staff performance analytics.</p>
+                    <div class="bot-footer">
+                        <div class="bot-stats">
+                            <span>⭐ 4.7</span>
+                            <span>🤖 1M+ servers</span>
+                        </div>
+                        <button class="invite-btn">Invite</button>
+                    </div>
+                </div>
+                
+                <div class="bot-card">
+                    <div class="bot-header">
+                        <div class="bot-avatar">SU</div>
+                        <div class="bot-info">
+                            <h3>Support+</h3>
+                            <span class="tag">Enterprise</span>
+                        </div>
+                    </div>
+                    <p class="bot-desc">Enterprise-grade support system with SLA tracking, priority queues, and detailed reporting.</p>
+                    <div class="bot-footer">
+                        <div class="bot-stats">
+                            <span>⭐ 4.8</span>
+                            <span>🤖 500K+ servers</span>
+                        </div>
+                        <button class="invite-btn">Invite</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </div>
+    
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-bg"></div>
+        <h2 class="cta-title">Can't find what you need?</h2>
+        <p class="cta-subtitle">We're constantly adding new bots. Submit your bot or suggest one for our curated list.</p>
+        <div class="cta-buttons">
+            <a href="#" class="btn-primary">
+                Submit a Bot
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+            <a href="#" class="btn-secondary">Suggest Bot</a>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">BotVerse</div>
+        <div class="footer-links">
+            <a href="#">Discord</a>
+            <a href="#">Twitter</a>
+            <a href="#">GitHub</a>
+            <a href="#">Contact</a>
+        </div>
+        <div class="footer-copy">© 2026 BotVerse. All rights reserved.</div>
+    </footer>
+    
+    <script>
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('active');
+        }
+        
+        // Register GSAP ScrollTrigger
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Custom Cursor - Desktop Only
+        if (window.matchMedia('(pointer: fine)').matches) {
+            const cursorDot = document.querySelector('.cursor-dot');
+            const cursorOutline = document.querySelector('.cursor-outline');
+            
+            let mouseX = 0, mouseY = 0;
+            let outlineX = 0, outlineY = 0;
+            
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                
+                cursorDot.style.left = mouseX + 'px';
+                cursorDot.style.top = mouseY + 'px';
+            });
+            
+            // Smooth follow for outline
+            function animateOutline() {
+                outlineX += (mouseX - outlineX) * 0.15;
+                outlineY += (mouseY - outlineY) * 0.15;
+                
+                cursorOutline.style.left = outlineX + 'px';
+                cursorOutline.style.top = outlineY + 'px';
+                
+                requestAnimationFrame(animateOutline);
+            }
+            animateOutline();
+            
+            // Hover effects
+            const interactiveElements = document.querySelectorAll('a, button, .bot-card, .invite-btn');
+            interactiveElements.forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    cursorOutline.classList.add('hover');
+                });
+                el.addEventListener('mouseleave', () => {
+                    cursorOutline.classList.remove('hover');
+                });
+            });
+        }
+        
+        // Hero Animations
+        gsap.from('.hero-label', {
+            opacity: 0,
+            y: 20,
+            duration: 1,
+            delay: 0.2,
+            ease: 'power3.out'
+        });
+        
+        gsap.from('.hero-title span', {
+            opacity: 0,
+            y: 50,
+            duration: 1,
+            stagger: 0.2,
+            delay: 0.4,
+            ease: 'power3.out'
+        });
+        
+        gsap.from('.hero-subtitle', {
+            opacity: 0,
+            y: 20,
+            duration: 1,
+            delay: 0.8,
+            ease: 'power3.out'
+        });
+        
+        gsap.from('.scroll-indicator', {
+            opacity: 0,
+            duration: 1,
+            delay: 1,
+            ease: 'power3.out'
+        });
+        
+        // Category Sections Animation
+        gsap.utils.toArray('.category-section').forEach((section, i) => {
+            gsap.from(section, {
+                scrollTrigger: {
+                    trigger: section,
+                    start: 'top 85%',
+                    toggleActions: 'play none none reverse'
+                },
+                opacity: 0,
+                y: 60,
+                duration: 0.8,
+                delay: i * 0.1,
+                ease: 'power3.out'
+            });
+        });
+        
+        // Bot Cards Stagger Animation
+        gsap.utils.toArray('.bot-card').forEach((card, i) => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: 'top 90%',
+                    toggleActions: 'play none none reverse'
+                },
+                opacity: 0,
+                y: 30,
+                duration: 0.6,
+                delay: (i % 3) * 0.1,
+                ease: 'power3.out'
+            });
+        });
+        
+        // Parallax effect on shapes (desktop only)
+        if (window.matchMedia('(pointer: fine)').matches) {
+            document.addEventListener('mousemove', (e) => {
+                const shapes = document.querySelectorAll('.shape');
+                const x = (window.innerWidth - e.pageX * 2) / 100;
+                const y = (window.innerHeight - e.pageY * 2) / 100;
+                
+                shapes.forEach((shape, index) => {
+                    const speed = (index + 1) * 0.5;
+                    shape.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+                });
+            });
+        }
+        
+        // Touch feedback for mobile
+        document.querySelectorAll('.bot-card, .invite-btn').forEach(el => {
+            el.addEventListener('touchstart', function() {
+                this.style.transform = 'scale(0.98)';
+            }, {passive: true});
+            
+            el.addEventListener('touchend', function() {
+                this.style.transform = '';
+            }, {passive: true});
+        });
+    </script>
+</body>
+</html>
